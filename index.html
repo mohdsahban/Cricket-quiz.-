@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CricketXShaban Pro Quiz</title>
+<style>
+body{font-family:Arial;text-align:center;background:#fff;padding:15px}
+.btn{font-size:18px;padding:12px 20px;margin:6px;width:80%;border-radius:8px;border:1px solid #ccc}
+.correct{background:green;color:white}
+.wrong{background:red;color:white}
+#box{max-width:400px;margin:auto;border:2px solid #eee;padding:20px;border-radius:15px}
+</style>
+</head>
+<body>
+<div id="box">
+<h2 style="color:red">CricketXShaban Pro Quiz</h2>
+<h3 id="question"></h3>
+<div id="options"></div>
+<p>
+<button onclick="nextQ()">Skip</button>
+<button onclick="submitQ()" style="background:black;color:white">Next / Submit</button>
+</p>
+<p id="score">Score: 0 | Sahi: 0 | Galat: 0 | Skip: 0</p>
+<div id="result" style="display:none;font-size:22px"></div>
+</div>
+<script>
+let qs=[{q:"Virat ka jersey no?",o:["18","45"],a:0},{q:"IPL 2024 winner?",o:["KKR","CSK"],a:0},{q:"Rohit ka nickname?",o:["Hitman","Gabbar"],a:0},{q:"MS Dhoni ka city?",o:["Ranchi","Delhi"],a:0},{q:"T20 World Cup 2024 winner?",o:["India","Australia"],a:0}];
+let i=0,sahi=0,galat=0,skip=0,selected=null;
+function loadQ(){if(i>=qs.length){showResult();return}document.getElementById("question").innerText=`Q${i+1}. ${qs[i].q}`;let h="";qs[i].o.forEach((op,idx)=>{h+=`<button class='btn' onclick='check(${idx},this)'>${op}</button><br>`});document.getElementById("options").innerHTML=h;selected=null}
+function check(idx,el){selected=idx;document.querySelectorAll(".btn").forEach(b=>b.classList.remove("correct","wrong"));if(idx==qs[i].a)el.classList.add("correct");else el.classList.add("wrong")}
+function submitQ(){if(selected==null){skip++;}else if(selected==qs[i].a){sahi++;}else{galat++;}i++;updateScore();loadQ()}
+function nextQ(){skip++;i++;updateScore();loadQ()}
+function updateScore(){document.getElementById("score").innerText=`Score: ${sahi}/${qs.length} | Sahi: ${sahi} | Galat: ${galat} | Skip: ${skip}`}
+function showResult(){document.getElementById("question").style.display="none";document.getElementById("options").style.display="none";document.getElementById("result").style.display="block";document.getElementById("result").innerHTML=`<b>Quiz Khatam!</b><br><br>Result: ${sahi}/${qs.length}<br>Sahi: ${sahi}<br>Galat: ${galat}<br>Skip: ${skip}<br><br><button onclick='location.reload()' class='btn' style='background:black;color:white'>Dubara Khelo</button>`}
+loadQ();
+</script>
+</body>
+</html>
